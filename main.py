@@ -1,15 +1,6 @@
 from game.character import Character
+from game.spell import Fireball, IceLance, LightningBolt
 
-
-warrior = Character(
-    strength=14,
-    dexterity=8,
-    constitution=13,
-    wisdom=6,
-    intelligence=5,
-    charisma=7,
-    character_class="warrior",
-)
 
 mage = Character(
     strength=8,
@@ -21,23 +12,45 @@ mage = Character(
     character_class="mage",
 )
 
-hunter = Character(
-    strength=10,
-    dexterity=16,
-    constitution=11,
-    wisdom=9,
-    intelligence=7,
-    charisma=8,
-    character_class="hunter",
-)
+mage.add_spell(Fireball())
+mage.add_spell(IceLance())
+mage.add_spell(LightningBolt())
 
-characters = [warrior, mage, hunter]
+print("Модуль 3")
+print()
 
-print("Модуль 2")
+print("Информация о персонаже")
+print(f"Класс: {mage.character_class}")
+print(f"Здоровье: {mage.current_health}/{mage.max_health}")
+print(f"Урон: {mage.damage}")
+print(f"Защита: {mage.defense}")
+print(f"Мана: {mage.mana}/{mage.max_mana}")
+print()
 
-for character in characters:
-    print()
-    print(f"Класс: {character.character_class}")
-    print(f"Здоровье: {character.current_health}/{character.max_health}")
-    print(f"Урон: {character.damage}")
-    print(f"Защита: {character.defense}")
+print("Доступные заклинания:")
+
+for index, spell in enumerate(mage.spells):
+    print(
+        f"{index}. {spell.name} "
+        f"| Урон: {spell.damage} "
+        f"| Мана: {spell.mana_cost}"
+    )
+
+print()
+
+print("Маг использует Fireball")
+damage = mage.cast_spell(0)
+print(f"Заклинание нанесло {damage} урона")
+print(f"Осталось маны: {mage.mana}/{mage.max_mana}")
+print()
+
+print("Маг использует Ice Lance")
+damage = mage.cast_spell(1)
+print(f"Заклинание нанесло {damage} урона")
+print(f"Осталось маны: {mage.mana}/{mage.max_mana}")
+print()
+
+print("Маг использует Lightning Bolt")
+damage = mage.cast_spell(2)
+print(f"Заклинание нанесло {damage} урона")
+print(f"Осталось маны: {mage.mana}/{mage.max_mana}")

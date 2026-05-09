@@ -1,34 +1,43 @@
 from game.character import Character
-from game.monster import Monster
 
 
-hero = Character(
-    strength=10,
-    dexterity=8,
-    constitution=12,
-    wisdom=7,
-    intelligence=6,
-    charisma=5,
-)
-
-monster = Monster(
+warrior = Character(
     strength=14,
-    dexterity=5,
-    constitution=10,
-    wisdom=3,
-    intelligence=2,
-    charisma=1,
+    dexterity=8,
+    constitution=13,
+    wisdom=6,
+    intelligence=5,
+    charisma=7,
+    character_class="warrior",
 )
 
-print("Модуль 1")
-print("Персонаж:")
-print(f"Максимальное здоровье: {hero.calculate_max_health()}")
-print(f"Урон: {hero.calculate_damage()}")
-print(f"Защита: {hero.calculate_defense()}")
+mage = Character(
+    strength=8,
+    dexterity=10,
+    constitution=12,
+    wisdom=15,
+    intelligence=18,
+    charisma=11,
+    character_class="mage",
+)
 
-print()
+hunter = Character(
+    strength=10,
+    dexterity=16,
+    constitution=11,
+    wisdom=9,
+    intelligence=7,
+    charisma=8,
+    character_class="hunter",
+)
 
-print("Монстр:")
-print(f"Максимальное здоровье: {monster.calculate_max_health()}")
-print(f"Урон: {monster.calculate_damage()}")
-print(f"Защита: {monster.calculate_defense()}")
+characters = [warrior, mage, hunter]
+
+print("Модуль 2")
+
+for character in characters:
+    print()
+    print(f"Класс: {character.character_class}")
+    print(f"Здоровье: {character.current_health}/{character.max_health}")
+    print(f"Урон: {character.damage}")
+    print(f"Защита: {character.defense}")
